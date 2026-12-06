@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Proyecto Final - Guante y Garra Robótica</title>
+    <title>Proyecto Final - Guante Controlador y Air Mouse Bluetooth</title>
     <style>
         /* ================= ESTILOS GENERALES BASE ================= */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
@@ -41,8 +41,8 @@
             background-image: radial-gradient(circle at center, #1a1a1a 0%, #000000 70%);
             border-bottom: 1px solid #333333;
         }
-        .hero h1 { font-size: 3.8rem; font-weight: 700; margin-bottom: 20px; color: #ffffff; max-width: 950px; }
-        .hero p { font-size: 1.3rem; color: #a1a1a6; max-width: 820px; margin-bottom: 45px; }
+        .hero h1 { font-size: 3.6rem; font-weight: 700; margin-bottom: 20px; color: #ffffff; max-width: 980px; }
+        .hero p { font-size: 1.3rem; color: #a1a1a6; max-width: 850px; margin-bottom: 45px; }
 
         /* Ficha técnica rápida en el Hero */
         .ficha-tecnica {
@@ -69,7 +69,7 @@
         .section-title { font-size: 2.8rem; font-weight: 600; color: #ffffff; margin-top: 10px; }
         .descripcion-centrada {
             text-align: center; font-size: 1.15rem; color: #a1a1a6;
-            max-width: 900px; margin: 0 auto 45px auto; line-height: 1.7;
+            max-width: 920px; margin: 0 auto 45px auto; line-height: 1.7;
         }
 
         /* ================= TARJETAS Y COLUMNAS ================= */
@@ -350,8 +350,8 @@
     <!-- HERO SECTION -->
     <header class="hero">
         <span class="etiqueta-seccion">Bitácora de Proyecto · Electrónica</span>
-        <h1>Un guante que mueve una <span class="texto-amarillo">garra robótica</span> en el aire</h1>
-        <p>Documentación del proceso de diseño, fabricación y programación de un guante con ESP32 que controla de forma inalámbrica un brazo robótico con garra, y que además funciona como mouse para la computadora.</p>
+        <h1>Guante inalámbrico dual: <span class="texto-amarillo">Air Mouse Bluetooth</span> y <span class="texto-amarillo">Garra Robótica</span></h1>
+        <p>Documentación del proceso de diseño, fabricación y programación de un guante basado en ESP32 con doble propósito: operar como mouse inalámbrico en el aire mediante Bluetooth y controlar a distancia un brazo robótico con garra.</p>
 
         <div class="ficha-tecnica">
             <div class="ficha-item">
@@ -360,7 +360,7 @@
             </div>
             <div class="ficha-item">
                 <span>Comunicación</span>
-                <strong>ESP-NOW + Bluetooth</strong>
+                <strong>Bluetooth + ESP-NOW</strong>
             </div>
             <div class="ficha-item">
                 <span>Diseño de PCB</span>
@@ -381,20 +381,20 @@
         </div>
 
         <p class="descripcion-centrada">
-            Este proyecto es un <strong>guante inalámbrico basado en ESP32</strong> pensado para controlar, a distancia y sin cables, una <strong>garra robótica</strong> montada en un pequeño brazo mecánico. Los botones del guante, al presionarse, mandan la orden de <strong>abrir o cerrar la garra</strong> por radio hasta una segunda placa que es la que mueve los motores.
+            Este proyecto consiste en un <strong>guante inalámbrico dual basado en ESP32</strong> diseñado con dos funciones principales de igual relevancia: operar como un <strong>Air Mouse Bluetooth</strong> para controlar el cursor y los clics de una computadora con el movimiento de la mano, y servir como <strong>control inalámbrico</strong> para manipular a distancia una <strong>garra robótica</strong> montada en un brazo mecánico.
         </p>
         <p class="descripcion-centrada" style="margin-top: -25px;">
-            El brazo cuenta con dos movimientos adicionales —una base que gira y un segmento que se inclina— que se manejan con el mismo esquema de botones. Como función extra, el guante también opera como un <strong>mouse inalámbrico (Air Mouse)</strong> para la computadora mediante un giroscopio y comunicación Bluetooth.
+            En su modo de periférico, un giroscopio integrado traduce la orientación de la muñeca en desplazamiento del cursor mientras los botones emulan los clics izquierdo, derecho y central por <strong>Bluetooth</strong>. Al alternar al modo robótico, esos mismos botones envían órdenes por radio (<strong>ESP-NOW</strong>) hacia una segunda placa de potencia encargada de abrir o cerrar la garra, girar la base e inclinar el brazo sin ningún cable de por medio.
         </p>
 
         <div class="grid-dos-columnas">
             <div class="tarjeta-info">
-                <h3>Guante (Emisor)</h3>
-                <p>Integra un <strong>ESP32 + giroscopio + botones</strong>. Lee los gestos de la mano y pulsaciones para enviar órdenes por <strong>ESP-NOW</strong> hacia el robot, o bien actuar como mouse estándar por <strong>Bluetooth</strong>.</p>
+                <h3>Guante (Air Mouse / Emisor)</h3>
+                <p>Integra un <strong>ESP32 + giroscopio + botones</strong>. Opera en dos modos intercambiables: actúa directamente como <strong>Air Mouse por Bluetooth</strong> en la computadora o envía órdenes inalámbricas por <strong>ESP-NOW</strong> hacia el robot.</p>
             </div>
             <div class="tarjeta-info">
                 <h3>Brazo + Garra (Receptor)</h3>
-                <p>Integra un <strong>ESP32 + drivers de motor</strong>. Recibe las instrucciones inalámbricas del guante en tiempo real y acciona la base giratoria, la inclinación del brazo y la apertura de la garra.</p>
+                <p>Integra un <strong>ESP32 + drivers de motor</strong>. Recibe las instrucciones del guante por ESP-NOW en tiempo real y acciona la apertura de la garra, la inclinación del brazo y el giro de la base.</p>
             </div>
         </div>
     </section>
@@ -408,11 +408,11 @@
 
         <div class="grid-dos-columnas">
             <div class="tarjeta-info">
-                <h3>Modo Mouse (Air Mouse)</h3>
-                <p>Con el guante puesto, basta con mover la mano para desplazar el cursor en la pantalla: un giroscopio integrado detecta el giro de la muñeca y lo convierte en movimiento del mouse. Los tres botones del guante funcionan exactamente como clic izquierdo, derecho y central por Bluetooth.</p>
+                <h3>Modo Mouse (Air Mouse Bluetooth)</h3>
+                <p>Con el guante puesto, basta con mover la mano en el aire para desplazar el cursor en la pantalla: un giroscopio integrado detecta el giro de la muñeca y lo convierte en movimiento del mouse. Los tres botones del guante funcionan exactamente como clic izquierdo, derecho y central por Bluetooth.</p>
             </div>
             <div class="tarjeta-info">
-                <h3>Modo Garra Robótica</h3>
+                <h3>Modo Garra Robótica (ESP-NOW)</h3>
                 <p>Al cambiar de modo con un selector en el guante, esos mismos botones dejan de mover el cursor y pasan a controlar el brazo robótico: abrir y cerrar la garra, e inclinar o girar el brazo de forma totalmente inalámbrica hasta la placa de potencia.</p>
             </div>
         </div>
@@ -529,7 +529,7 @@
                 <h2 class="accordion-header"><button class="accordion-button abierto" type="button">1. Microcontroladores ESP32 ×2</button></h2>
                 <div class="accordion-collapse abierto">
                     <div class="accordion-body">
-                        <p>Cada placa necesitaba su propio procesador y radio inalámbrico: uno para leer sensores y botones en el guante, y otro para controlar los motores en el brazo. El protocolo <strong>ESP-NOW</strong> permite que se comuniquen directamente entre sí sin depender de una red Wi-Fi externa y con mínima latencia.</p>
+                        <p>Cada placa necesitaba su propio procesador y radio inalámbrico: uno para gestionar el giroscopio, el enlace <strong>Bluetooth HID</strong> y los botones en el guante, y otro para controlar los motores en el brazo. El protocolo <strong>ESP-NOW</strong> permite que ambas placas se comuniquen directamente entre sí sin depender de una red Wi-Fi externa y con mínima latencia.</p>
                     </div>
                 </div>
             </div>
@@ -574,7 +574,7 @@
                 <h2 class="accordion-header"><button class="accordion-button collapsed" type="button">6. Giroscopio y Acelerómetro (MPU6050)</button></h2>
                 <div class="accordion-collapse">
                     <div class="accordion-body">
-                        <p>Es el sensor inercial encargado de detectar la orientación y velocidad angular de la mano. Sus lecturas se procesan en el ESP32 del guante y se traducen en desplazamiento del cursor cuando el sistema opera en <strong>Modo Mouse</strong>.</p>
+                        <p>Es el sensor inercial encargado de detectar la orientación y velocidad angular de la mano. Sus lecturas se procesan en el ESP32 del guante y se traducen en desplazamiento del cursor cuando el sistema opera en <strong>Modo Air Mouse</strong>.</p>
                     </div>
                 </div>
             </div>
@@ -665,7 +665,7 @@
             </div>
             <div class="timeline-item">
                 <h3>4. Integración Final y Selector de Modo</h3>
-                <p>Unificación del sistema mediante un selector físico en el guante que permite alternar en cualquier momento entre el modo <strong>Air Mouse</strong> y el modo <strong>Control de Robot</strong>.</p>
+                <p>Unificación del sistema mediante un selector físico en el guante que permite alternar en cualquier momento entre el modo <strong>Air Mouse Bluetooth</strong> y el modo <strong>Control de Robot</strong>.</p>
             </div>
         </div>
     </section>
@@ -680,8 +680,8 @@
         <div class="grid-dos-columnas">
             <div class="tarjeta-info">
                 <div class="check-badge">✓</div>
-                <h3>Air Mouse Completo</h3>
-                <p>El giroscopio desplaza el cursor con fluidez en pantalla y los tres botones ejecutan clic izquierdo, derecho y central vía Bluetooth.</p>
+                <h3>Air Mouse Bluetooth Completo</h3>
+                <p>El giroscopio desplaza el cursor en el aire con fluidez y los tres botones ejecutan clic izquierdo, derecho y central vía Bluetooth.</p>
             </div>
             <div class="tarjeta-info">
                 <div class="check-badge">✓</div>
@@ -691,7 +691,7 @@
             <div class="tarjeta-info">
                 <div class="check-badge">✓</div>
                 <h3>Selector de Modo</h3>
-                <p>El mismo guante alterna de forma inmediata entre funcionar como periférico de computadora y controlar el robot.</p>
+                <p>El mismo guante alterna de forma inmediata entre funcionar como periférico Bluetooth de computadora y controlar el robot.</p>
             </div>
             <div class="tarjeta-info">
                 <div class="check-badge">✓</div>
@@ -709,8 +709,8 @@
                     Tu navegador no soporta la reproducción de video.
                 </video>
                 <div class="tarjeta-video-texto">
-                    <h3>Funcionamiento: Modo Mouse</h3>
-                    <p>Demostración del control inalámbrico del cursor mediante el giroscopio y ejecución de clics por Bluetooth.</p>
+                    <h3>Funcionamiento: Modo Air Mouse Bluetooth</h3>
+                    <p>Demostración del control inalámbrico del cursor en el aire mediante el giroscopio y ejecución de clics por Bluetooth.</p>
                 </div>
             </div>
 
@@ -721,7 +721,7 @@
                     Tu navegador no soporta la reproducción de video.
                 </video>
                 <div class="tarjeta-video-texto">
-                    <h3>Funcionamiento: Modo Garra</h3>
+                    <h3>Funcionamiento: Modo Garra Robótica</h3>
                     <p>Demostración del envío de comandos por ESP-NOW para abrir/cerrar la garra y articular el brazo robótico.</p>
                 </div>
             </div>
