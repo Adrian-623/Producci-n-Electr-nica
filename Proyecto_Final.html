@@ -349,7 +349,7 @@
 
     <!-- HERO SECTION -->
     <header class="hero">
-        <span class="etiqueta-seccion">Bitácora de Proyecto · Electrónica</span>
+        <span class="etiqueta-seccion">Bitácora de Proyecto · producción Electrónica</span>
         <h1>Guante inalámbrico dual: <span class="texto-amarillo">Air Mouse Bluetooth</span> y <span class="texto-amarillo">Garra Robótica</span></h1>
         <p>Documentación del proceso de diseño, fabricación y programación de un guante basado en ESP32 con doble propósito: operar como mouse inalámbrico en el aire mediante Bluetooth y controlar a distancia un brazo robótico con garra.</p>
 
@@ -375,41 +375,41 @@
 
     <!-- ================= 01 · INTRODUCCIÓN ================= -->
     <section id="introduccion">
+
         <div class="encabezado-seccion">
-            <span class="etiqueta-seccion">01 · Introducción</span>
             <h2 class="section-title"><span class="texto-amarillo">¿Qué es el proyecto?</span></h2>
         </div>
 
         <p class="descripcion-centrada">
-            Este proyecto consiste en un <strong>guante inalámbrico dual basado en ESP32</strong> diseñado con dos funciones principales de igual relevancia: operar como un <strong>Air Mouse Bluetooth</strong> para controlar el cursor y los clics de una computadora con el movimiento de la mano, y servir como <strong>control inalámbrico</strong> para manipular a distancia una <strong>garra robótica</strong> montada en un brazo mecánico.
+            Este proyecto consiste en un <strong>guante inalámbrico dual basado en ESP32</strong> diseñado con dos funciones principales: operar como un <strong>Air Mouse Bluetooth</strong> para controlar el cursor y los clics de una computadora con el movimiento de la mano, y servir como <strong>control inalámbrico</strong> para manipular a distancia una <strong>garra robótica</strong> en un brazo mecánico.
         </p>
         <p class="descripcion-centrada" style="margin-top: -25px;">
-            En su modo de periférico, un giroscopio integrado traduce la orientación de la muñeca en desplazamiento del cursor mientras los botones emulan los clics izquierdo, derecho y central por <strong>Bluetooth</strong>. Al alternar al modo robótico, esos mismos botones envían órdenes por radio (<strong>ESP-NOW</strong>) hacia una segunda placa de potencia encargada de abrir o cerrar la garra, girar la base e inclinar el brazo sin ningún cable de por medio.
+            En su modo de Air Mouse, un giroscopio traduce la orientación de la muñeca en desplazamiento del cursor mientras los botones simulan los clics izquierdo, derecho y central por <strong>Bluetooth</strong>. Al alternar al modo robótico, esos mismos botones envían órdenes a través de <strong>ESP-NOW</strong> hacia una segunda placa de potencia encargada de abrir o cerrar la garra, girar la base e inclinar el brazo sin ningún cable de por medio.
         </p>
 
         <div class="grid-dos-columnas">
             <div class="tarjeta-info">
                 <h3>Guante (Air Mouse / Emisor)</h3>
-                <p>Integra un <strong>ESP32 + giroscopio + botones</strong>. Opera en dos modos intercambiables: actúa directamente como <strong>Air Mouse por Bluetooth</strong> en la computadora o envía órdenes inalámbricas por <strong>ESP-NOW</strong> hacia el robot.</p>
+                <p>Integra una <strong>ESP32 + giroscopio + botones</strong>. Opera en dos modos intercambiables: actúa directamente como <strong>Air Mouse por Bluetooth</strong> en la computadora o envía órdenes inalámbricas por <strong>ESP-NOW</strong> hacia el robot.</p>
             </div>
             <div class="tarjeta-info">
                 <h3>Brazo + Garra (Receptor)</h3>
-                <p>Integra un <strong>ESP32 + drivers de motor</strong>. Recibe las instrucciones del guante por ESP-NOW en tiempo real y acciona la apertura de la garra, la inclinación del brazo y el giro de la base.</p>
+                <p>Usa una <strong>ESP32 + drivers de motor</strong>. Recibe las instrucciones del guante por ESP-NOW en tiempo real y acciona la apertura de la garra, la inclinación del brazo y el giro de la base.</p>
             </div>
         </div>
     </section>
 
     <!-- ================= 02 · CONCEPTO ================= -->
     <section id="concepto">
+        
         <div class="encabezado-seccion">
-            <span class="etiqueta-seccion">02 · Concepto</span>
             <h2 class="section-title"><span class="texto-amarillo">¿Cómo debería funcionar?</span></h2>
         </div>
 
         <div class="grid-dos-columnas">
             <div class="tarjeta-info">
                 <h3>Modo Mouse (Air Mouse Bluetooth)</h3>
-                <p>Con el guante puesto, basta con mover la mano en el aire para desplazar el cursor en la pantalla: un giroscopio integrado detecta el giro de la muñeca y lo convierte en movimiento del mouse. Los tres botones del guante funcionan exactamente como clic izquierdo, derecho y central por Bluetooth.</p>
+                <p>Con el guante puesto, basta con mover la mano en el aire para desplazar el cursor en la pantalla: el giroscopio detecta el giro de la mano y lo convierte en movimiento del mouse. Los tres botones del guante ubicados en los dedos funcionan exactamente como clic izquierdo, derecho y central por Bluetooth.</p>
             </div>
             <div class="tarjeta-info">
                 <h3>Modo Garra Robótica (ESP-NOW)</h3>
@@ -420,7 +420,7 @@
         <!-- CAD SOLIDWORKS Y SIMULACIÓN -->
         <div class="screenshot-container">
             <!-- CAPTURA AQUÍ: Guarda la captura de tu ensamble de SolidWorks en la carpeta del proyecto -->
-            <img src="imgs_Proyecto/ensamble_solidworks.png" alt="Ensamble en SolidWorks">
+            <img src="imgs Proyecto/Garra_Solid.png" alt="Ensamble en SolidWorks">
             <div class="screenshot-info">
                 <h3><span class="texto-amarillo">Validación Mecánica en CAD</span></h3>
                 <p>Vista del mecanismo de la garra modelado en <strong>SolidWorks</strong>. Antes de fabricar las piezas físicas, se simuló el acoplamiento de los engranajes y eslabones para comprobar que los dedos abrieran y cerraran de forma simétrica.</p>
@@ -428,26 +428,26 @@
         </div>
 
         <div class="nota-destacada">
-            "El diseño mecánico de la garra se definió primero en SolidWorks, antes de construir el mecanismo físico, para validar que los dedos abrieran y cerraran correctamente con un solo motor."
+            "El diseño mecánico de la garra se definió primero en SolidWorks, antes de construir el mecanismo físico, para ver que los dedos abrieran y cerraran correctamente con un solo motor."
         </div>
     </section>
 
     <!-- ================= 03 · ARQUITECTURA ================= -->
     <section id="arquitectura">
+        
         <div class="encabezado-seccion">
-            <span class="etiqueta-seccion">03 · Arquitectura</span>
             <h2 class="section-title"><span class="texto-amarillo">Diseño Electrónico y Reglas</span></h2>
         </div>
 
         <p class="descripcion-centrada">
-            Desde el inicio se decidió dividir el sistema en <strong>dos placas electrónicas independientes</strong> comunicadas por radio: una placa flexible que vive <strong>en el guante</strong> (para doblarse junto con la mano) y una placa rígida convencional <strong>en el brazo</strong> encargada de la etapa de potencia de los motores.
+            Desde el inicio se decidió dividir el sistema en <strong>dos placas electrónicas independientes</strong> comunicadas por ESP-NOW: una placa flexible que esta <strong>en el guante</strong> (para doblarse junto con la mano) y una placa FR4 convencional <strong>en el brazo</strong> encargada de la etapa de potencia y control de los motores.
         </p>
 
         <!-- ENLACE DIRECTO A LAS REGLAS DE JLCPCB -->
         <div class="caja-enlace-jlc">
             <div>
-                <h3 style="color: #F7E596; font-size: 1.4rem;">Capacidades y Reglas de Fabricación (JLCPCB)</h3>
-                <p>JLCPCB fue la empresa encargada de producir nuestras placas. Consulta directamente sus especificaciones oficiales de tolerancias, espaciado (clearance) y anchos mínimos de pista que tomamos como referencia antes de rutear:</p>
+                <h3 style="color: #F7E596; font-size: 1.4rem;">Reglas de Fabricación (JLCPCB)</h3>
+                <p> Ya que JLCPCB fue la empresa que escogimos para producir nuestras placas, utilizamos las reglas de diseño que solictan para que podamos mandar a hacer placas con ellos cómo tolerancias, espaciado (clearance) y anchos mínimos de pista para rutear:</p>
             </div>
             <a href="https://jlcpcb.com/capabilities/pcb-capabilities" target="_blank" rel="noopener noreferrer" class="btn-dorado">
                 Ver Reglas en JLCPCB ↗
@@ -491,35 +491,31 @@
 
     <!-- ================= 04 · LAYOUT ================= -->
     <section id="layout">
+        
         <div class="encabezado-seccion">
-            <span class="etiqueta-seccion">04 · Layout</span>
             <h2 class="section-title"><span class="texto-amarillo">Diseño de las PCBs</span></h2>
         </div>
 
         <div class="grid-dos-columnas">
             <div class="tarjeta-info">
                 <h3>Guante — KiCad (FPC Flexible)</h3>
-                <p>La placa del guante se diseñó en <strong>KiCad</strong> como una placa flexible (FPC) con un refuerzo rígido de FR4 únicamente en la zona de la palma, donde van el ESP32 y los componentes más delicados, mientras que las extensiones hacia los dedos quedan completamente flexibles para poder doblarse.</p>
+                <p>La placa del guante se diseñó en <strong>KiCad</strong> como una placa flexible con un refuerzo rígido de FR4 en la zona de la palma, donde van el ESP32 y los componentes más delicados, y en la zona de los dedos donde irían los botones, lo demás queda flexible para que mueva junto con la mano</p>
                 <!-- CAPTURA AQUÍ: Imagen del diseño/3D de la PCB del guante en KiCad -->
-                <img src="imgs_Proyecto/pcb_guante_kicad.png" alt="PCB del Guante en KiCad">
+                <img src="imgs Proyecto/Placa Flexible.png" alt="PCB del Guante en KiCad">
             </div>
 
             <div class="tarjeta-info">
                 <h3>Brazo — Altium Designer (Rígida)</h3>
                 <p>La placa que controla los motores se diseñó en <strong>Altium Designer</strong> como una placa rígida de dos capas, con conectores de tornillo para la alimentación de potencia y headers dedicados para cada motor y para la garra, permitiendo colocar e intercambiar fácilmente los módulos driver.</p>
                 <!-- CAPTURA AQUÍ: Imagen del diseño/3D de la PCB del brazo en Altium -->
-                <img src="imgs_Proyecto/pcb_brazo_altium.png" alt="PCB del Brazo en Altium">
+                <img src="imgs Proyecto/Placa Motores.png" alt="PCB del Brazo en Altium">
             </div>
         </div>
     </section>
 
     <!-- ================= 05 · SELECCIÓN DE COMPONENTES ================= -->
     <section id="componentes">
-        <div class="encabezado-seccion">
-            <span class="etiqueta-seccion">05 · Selección</span>
-            <h2 class="section-title"><span class="texto-amarillo">Razón de los Componentes</span></h2>
-        </div>
-
+        
         <p class="descripcion-centrada">
             Cada componente con un papel crítico en el funcionamiento del sistema fue seleccionado por una razón técnica específica:
         </p>
@@ -529,7 +525,7 @@
                 <h2 class="accordion-header"><button class="accordion-button abierto" type="button">1. Microcontroladores ESP32 ×2</button></h2>
                 <div class="accordion-collapse abierto">
                     <div class="accordion-body">
-                        <p>Cada placa necesitaba su propio procesador y radio inalámbrico: uno para gestionar el giroscopio, el enlace <strong>Bluetooth HID</strong> y los botones en el guante, y otro para controlar los motores en el brazo. El protocolo <strong>ESP-NOW</strong> permite que ambas placas se comuniquen directamente entre sí sin depender de una red Wi-Fi externa y con mínima latencia.</p>
+                        <p>Cada placa necesitaba su propio procesador y radio inalámbrico: uno para gestionar el giroscopio, el enlace <strong>Bluetooth</strong> y los botones en el guante, y otro para controlar los motores en el brazo. El protocolo <strong>ESP-NOW</strong> permite que ambas placas se comuniquen directamente entre sí sin depender de una red Wi-Fi externa y con mínima latencia.</p>
                     </div>
                 </div>
             </div>
@@ -615,15 +611,11 @@
 
     <!-- ================= 07 · ENSAMBLE Y SOLDADURA ================= -->
     <section id="ensamble">
-        <div class="encabezado-seccion">
-            <span class="etiqueta-seccion">07 · Ensamble</span>
-            <h2 class="section-title"><span class="texto-amarillo">Soldadura y Armado</span></h2>
-        </div>
-
+        
         <div class="screenshot-container">
             <!-- VIDEO AQUÍ: Coloca el video donde apareces soldando la placa (ej. videos/soldando_placa.mp4) -->
             <video controls preload="metadata">
-                <source src="videos/soldando_placa.mp4" type="video/mp4">
+                <source src="imgs Proyecto/1206.mp4" type="video/mp4">
                 Tu navegador no soporta la reproducción de video.
             </video>
 
@@ -641,11 +633,7 @@
 
     <!-- ================= 08 · FIRMWARE ================= -->
     <section id="firmware">
-        <div class="encabezado-seccion">
-            <span class="etiqueta-seccion">08 · Firmware</span>
-            <h2 class="section-title"><span class="texto-amarillo">Programación por Etapas</span></h2>
-        </div>
-
+        
         <p class="descripcion-centrada">
             El código de ambos microcontroladores se desarrolló de forma modular, validando cada subsistema por separado antes de realizar la integración completa:
         </p>
@@ -672,11 +660,7 @@
 
     <!-- ================= 09 · RESULTADOS Y VIDEOS FINALES ================= -->
     <section id="resultados">
-        <div class="encabezado-seccion">
-            <span class="etiqueta-seccion">09 · Estado Final</span>
-            <h2 class="section-title"><span class="texto-amarillo">Resultados y Pruebas</span></h2>
-        </div>
-
+        
         <div class="grid-dos-columnas">
             <div class="tarjeta-info">
                 <div class="check-badge">✓</div>
@@ -705,7 +689,7 @@
             <div class="tarjeta-video">
                 <!-- VIDEO AQUÍ: Coloca el video del guante funcionando en Modo Mouse (ej. videos/funcionamiento_mouse.mp4) -->
                 <video controls preload="metadata">
-                    <source src="videos/funcionamiento_mouse.mp4" type="video/mp4">
+                    <source src="imgs Proyecto/Mouse.mp4" type="video/mp4">
                     Tu navegador no soporta la reproducción de video.
                 </video>
                 <div class="tarjeta-video-texto">
@@ -717,7 +701,7 @@
             <div class="tarjeta-video">
                 <!-- VIDEO AQUÍ: Coloca el video del guante controlando la garra robótica (ej. videos/funcionamiento_garra.mp4) -->
                 <video controls preload="metadata">
-                    <source src="videos/funcionamiento_garra.mp4" type="video/mp4">
+                    <source src="imgs Proyecto/Garra1.mp4" type="video/mp4">
                     Tu navegador no soporta la reproducción de video.
                 </video>
                 <div class="tarjeta-video-texto">
