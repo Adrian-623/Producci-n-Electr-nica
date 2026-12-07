@@ -136,6 +136,7 @@
             gap: 30px;
             max-width: 1200px;
             margin: 45px auto 0 auto;
+            align-items: start; /* Evita que la tarjeta horizontal se estire para igualar a la vertical */
         }
         .tarjeta-video {
             background-color: #151516;
@@ -148,8 +149,9 @@
         }
         .tarjeta-video video {
             width: 100%;
-            height: 320px;
-            object-fit: cover;
+            height: auto;
+            max-height: 520px; /* Tope de altura para que el vertical no quede gigante */
+            object-fit: contain;
             background-color: #000000;
             border-bottom: 2px solid #333333;
         }
